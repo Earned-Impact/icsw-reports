@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICSW - December 2026 Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #F0F0F0;
+      font-family: 'Poppins', sans-serif;
+      color: #131315;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 48px 24px;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+
+    .header-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      page-break-inside: avoid;
+    }
+    .header-card .logo { margin-bottom: 16px; }
+    .header-card h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: #131315;
+      margin-bottom: 4px;
+    }
+    .header-card .subtitle {
+      font-family: 'Poppins', sans-serif;
+      color: #909DA3;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .header-card .date {
+      font-family: 'Roboto Mono', monospace;
+      color: #909DA3;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .header-card .accent-line {
+      border: none;
+      border-top: 3px solid #FF70DB;
+      margin: 0;
+    }
+
+    .section-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border-left: 3px solid #FF70DB;
+      page-break-inside: avoid;
+    }
+    .section-card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: #131315;
+      margin-bottom: 16px;
+    }
+    .section-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: #131315;
+      margin-bottom: 12px;
+    }
+    .section-card p { margin-bottom: 12px; }
+    .section-card p:last-child { margin-bottom: 0; }
+
+    .label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      color: #909DA3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 16px 8px;
+      background: #F0F0F0;
+      border-radius: 8px;
+    }
+    .stat-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: #131315;
+    }
+    .stat-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      color: #909DA3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    .data-table th {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      color: #909DA3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 2px solid #F0F0F0;
+    }
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F0F0F0;
+      font-size: 14px;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .highlight-box {
+      background: #F0F0F0;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+    .highlight-box h3 { margin-bottom: 12px; }
+    .highlight-box p:last-child { margin-bottom: 0; }
+
+    .section-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .section-card ul li {
+      padding: 10px 0 10px 20px;
+      position: relative;
+      border-bottom: 1px solid #F0F0F0;
+      line-height: 1.5;
+    }
+    .section-card ul li:last-child { border-bottom: none; }
+    .section-card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FF70DB;
+    }
+
+    .subsection { margin-top: 24px; }
+
+    .status-tag {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-left: 8px;
+      position: relative;
+      top: -1px;
+    }
+    .status-done {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+    .status-progress {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+    .status-sent {
+      background: #E3F2FD;
+      color: #1565C0;
+    }
+    .status-live {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+    .status-question {
+      background: #F3E5F5;
+      color: #7B1FA2;
+    }
+
+    a { color: #2079A0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .email-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .email-stats-grid { grid-template-columns: repeat(3, 1fr); }
+      body { padding: 24px 16px; }
+      .header-card, .section-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header-card">
+      <div class="logo">
+        <svg preserveAspectRatio="xMidYMid meet" overflow="visible" style="display: block; width: 48px; height: 48px;" viewBox="0 0 95.1219 94.794" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M71.3443 0.000195313H74.6538C85.9545 0.000195313 95.1219 9.13708 95.1219 20.4002V74.394C95.1219 85.6571 85.9545 94.794 74.6538 94.794H71.3443V0.000195313Z" fill="#131315"/>
+            <path d="M59.4555 22.3882V1.32169C59.4555 0.597633 58.8674 0 58.1294 0H23.7776C10.6434 0 0 10.608 0 23.6984V71.0953C0 84.1858 10.6434 94.7938 23.7776 94.7938H58.1294C58.8558 94.7938 59.4555 94.2076 59.4555 93.4721V72.4055C59.4555 71.6815 58.8674 71.0838 58.1294 71.0838H25.1037C24.3772 71.0838 23.7776 70.4977 23.7776 69.7621V60.5448C23.7776 59.8208 24.3657 59.2231 25.1037 59.2231H58.1294C58.8558 59.2231 59.4555 58.637 59.4555 57.9014V36.8349C59.4555 36.1108 58.8674 35.5132 58.1294 35.5132H25.1037C24.3772 35.5132 23.7776 34.927 23.7776 34.1915V24.9742C23.7776 24.2501 24.3657 23.6525 25.1037 23.6525H58.1294C58.8558 23.6525 59.4555 23.0663 59.4555 22.3308V22.3882Z" fill="#131315"/>
+          </g>
+        </svg>
+      </div>
+      <h1>ICSW</h1>
+      <div class="subtitle">December Report</div>
+      <div class="date">November 1 to 30, 2026 (Full Month)</div>
+      <hr class="accent-line">
+    </div>
+
+    <!-- Google Ads -->
+    <div class="section-card">
+      <h2>Google Ads</h2>
+      <span class="label">November 1 to 30, 2026</span>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">32</div>
+          <div class="stat-label">Conversions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">815</div>
+          <div class="stat-label">Clicks</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">12,300</div>
+          <div class="stat-label">Impressions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">$1,920</div>
+          <div class="stat-label">Spend</div>
+        </div>
+      </div>
+
+      <p>Google Ads generated 32 conversions across the full month of November. The Masters campaign started pulling ahead on conversions around Thanksgiving, which is typical for this time of year as prospective students begin actively searching during the holiday break. The new <strong>Pathways campaign went live</strong> during the month, adding a third active campaign. Budget remains concentrated entirely on Google Ads (Meta stays paused) to maximize high-intent search traffic during enrollment season.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Campaign</th>
+            <th>Spend</th>
+            <th>Clicks</th>
+            <th>CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Masters Campaign</td>
+            <td>$911.81</td>
+            <td>377</td>
+            <td>16.87%</td>
+          </tr>
+          <tr>
+            <td>PhD Program</td>
+            <td>$908.35</td>
+            <td>341</td>
+            <td>6.58%</td>
+          </tr>
+          <tr>
+            <td>Pathways Program <span class="status-tag status-live">New</span></td>
+            <td>$99.99</td>
+            <td>97</td>
+            <td>1.99%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box">
+        <h3>Pathways Campaign Is Live</h3>
+        <p>The Pathways campaign launched in November and has already generated 97 clicks on its initial $100 spend. This is a slower-learning campaign compared to the MA and PhD programs, likely because Pathways is a more niche offering that prospective students may not think to search for directly. The team is actively researching additional keywords to expand reach. If Sam or Jesse hear common phrasing from prospects about what drew them to this type of bridge program, that feedback would help us add targeted keywords. Pathways has the earliest start of term (third week of January), so this campaign will be a priority push through December.</p>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Where Are Ads Showing?</h3>
+        <p>81.7% of clicks came through <strong>Google Search Partners</strong> (other search engines and websites that partner with Google to show ads), with 18.3% coming from Google Search directly. Mobile devices accounted for 87.9% of all ad clicks. These distributions are consistent with what we saw earlier in November.</p>
+      </div>
+    </div>
+
+    <!-- Meta Ads -->
+    <div class="section-card">
+      <h2>Meta Ads</h2>
+      <p>Meta advertising remains paused for November. The full budget continues to be allocated to Google Ads to support the MA, PhD, and now Pathways campaigns during enrollment season. We are reviewing past Meta campaign performance to determine if a short Meta push would be effective for promoting the Child and Adolescent Dean's Series (January 11 start), since Meta campaigns are quicker to launch than Google Ads for event-specific promotions. We will follow up with a recommendation this week.</p>
+    </div>
+
+    <!-- Website -->
+    <div class="section-card">
+      <h2>Website</h2>
+
+      <p>Here is the current status of each website item:</p>
+
+      <div class="subsection">
+        <h3>Dissertation Page <span class="status-tag status-done">Complete</span></h3>
+        <p>Dissertations are now sorted by year (most recent first) and in alphabetical order within each year, as requested.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Forms and Documents <span class="status-tag status-done">Complete</span></h3>
+        <p>The "Academic Documents" tab has been renamed to "Handbooks &amp; Catalog." The filter UI has been replaced with static groups matching the layout of the previous version of the page, and documents are now organized by section. The underlying Target Query and Document Category have been updated as well.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Course Schedule Display <span class="status-tag status-progress">Update</span></h3>
+        <p>We checked the course schedule on different viewports and everything looks fine on our end. We'd recommend Denise try clearing her browser cache or opening the page in an incognito/private window, as that often resolves display issues like this. If the problem persists, we'd like to know her specific viewport size so we can investigate further.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Annual Appeal Page <span class="status-tag status-progress">In Progress</span></h3>
+        <p>The Annual Appeal page has been converted from HTML to a Brick element so it can be easily replicated and edited year over year. The design team will create a refreshed, cleaner header image for this page. Once ready, we will send a draft version for Dr. Ramirez's approval before swapping it in. The current page stays live in the meantime.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Faculty Page Ordering <span class="status-tag status-done">Complete</span></h3>
+        <p>Faculty listings remain in alphabetical order as implemented previously. No further changes needed.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Financial Aid Page Updates <span class="status-tag status-progress">Upcoming</span></h3>
+        <p>Jesse is compiling information from the new Financial Aid contact regarding loan funding updates and disclaimers related to the Big Beautiful Bill Act to ensure compliance with Department of Education regulations. Once received, Fida will prioritize these updates before the holiday break.</p>
+      </div>
+    </div>
+
+    <!-- Outlook Templates -->
+    <div class="section-card">
+      <h2>Outlook Templates</h2>
+      <p>Design templates for the Weekly Notables and newsletter formats were delivered for review. Waiting on a preferred direction from the ICSW team. Once selected, the next step is a walkthrough with Randy on how to build them out in Outlook.</p>
+      <p><a href="https://drive.google.com/drive/folders/1V8aoyJCfj5fbimJSN2kr0QQZm9j7mGK4?usp=sharing">View template designs in Google Drive</a></p>
+    </div>
+
+    <!-- Email Schedule -->
+    <div class="section-card">
+      <h2>Email Schedule: This Week and Next</h2>
+      <span class="label">Planned Sends</span>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Target Send Date</th>
+            <th>Email</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wed/Thu, Dec 2-3</td>
+            <td>Scion Co-Sponsored Event</td>
+            <td>CE credit opportunity for the December 5 event. Details forwarded by Jesse.</td>
+          </tr>
+          <tr>
+            <td>Friday, Dec 5</td>
+            <td>Child and Adolescent Dean's Series</td>
+            <td>Promoting Kevin McMahon's series (starts January 11). Lexi coordinating social in parallel.</td>
+          </tr>
+          <tr>
+            <td>Tuesday, Dec 8</td>
+            <td>December 12 CE Event: Final Push</td>
+            <td>Last-week-to-register call to action for the December 12 continuing education event.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- In the Pipeline -->
+    <div class="section-card">
+      <h2>December Pipeline</h2>
+      <ul>
+        <li><strong>Pathways, Priority Push:</strong> Pathways has the earliest start of term (third week of January), making it the biggest campaign focus through December. Budget will be ramped up, and the team is actively researching additional keywords. We anticipate a surge in search activity between Christmas and mid-January.</li>
+        <li><strong>Meta Campaign for Dean's Series:</strong> Reviewing past Meta campaign performance to determine if a short Meta push would be effective for promoting Kevin McMahon's Child and Adolescent Dean's Series (January 11). Meta campaigns are quicker to build than Google Ads for event-specific promotions. Will send a recommendation this week.</li>
+        <li><strong>Annual Appeal Header Redesign:</strong> Design team will create a refreshed header image for the Annual Appeal page. Draft will be sent to Dr. Ramirez for approval before swapping in.</li>
+        <li><strong>Financial Aid Website Updates:</strong> Awaiting information from Jesse on loan funding updates and Big Beautiful Bill Act compliance disclaimers. Fida will prioritize before the holiday break.</li>
+        <li><strong>Inquiry Form Deliverability:</strong> Fida had initially marked this complete but has reopened it after identifying a remaining issue with how submissions route to Blackbaud. Update expected today.</li>
+        <li><strong>Outlook Templates:</strong> Once the ICSW team selects a preferred design direction, the next step is a walkthrough with Randy on how to build them out in Outlook. No paid plugin is required.</li>
+        <li><strong>Year-End Playbook Update:</strong> We are compiling all campaign data, messaging, and performance from 2026 into an updated playbook so we can start the new year with a clear picture of what worked and where to focus next.</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
