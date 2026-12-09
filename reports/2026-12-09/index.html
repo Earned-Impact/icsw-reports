@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICSW Weekly Report | Dec 2 - 9, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F0F0F0;
+    font-family: 'Poppins', sans-serif;
+    color: #131315;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 48px 24px;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1, h2, h3 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border-left: 3px solid #FF70DB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .header-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 32px;
+    border-left: none;
+    text-align: left;
+    page-break-inside: avoid;
+  }
+  .header-card .logo { margin-bottom: 16px; }
+  .header-card h1 { font-size: 32px; color: #131315; margin-bottom: 4px; }
+  .header-card .subtitle { font-family: 'Poppins', sans-serif; color: #909DA3; font-size: 16px; margin-bottom: 4px; }
+  .header-card .date { font-family: 'Roboto Mono', monospace; color: #909DA3; font-size: 13px; }
+  .header-card .accent-line { border: none; border-top: 3px solid #FF70DB; margin-top: 24px; }
+  .card h2 { font-size: 22px; margin-bottom: 16px; color: #131315; }
+  .card h3 { font-size: 18px; margin-bottom: 12px; color: #131315; }
+  .card p { margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .label { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #909DA3; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: #F0F0F0;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-box .value { font-family: 'DM Serif Display', serif; font-size: 24px; color: #131315; }
+  .stat-box .stat-label { font-family: 'Roboto Mono', monospace; font-size: 10px; color: #909DA3; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .campaign-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .campaign-table th {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: #909DA3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .campaign-table th:not(:first-child) { text-align: right; }
+  .campaign-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .campaign-table td:not(:first-child) { text-align: right; font-family: 'Roboto Mono', monospace; font-size: 13px; }
+  .campaign-table tr:last-child td { border-bottom: none; }
+  .highlight-card {
+    background: #131315;
+    color: #FFFFFF;
+    border-radius: 12px;
+    border-left: 3px solid #FF70DB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .highlight-card h2 { color: #FFFFFF; }
+  .highlight-card .label { color: #FF70DB; }
+  .highlight-card .stat-box { background: rgba(255,255,255,0.1); }
+  .highlight-card .stat-box .value { color: #FF70DB; }
+  .highlight-card .stat-box .stat-label { color: rgba(255,255,255,0.6); }
+  .highlight-card p { color: rgba(255,255,255,0.85); }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .compare-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .compare-box .period { font-family: 'Roboto Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .compare-box .value { font-family: 'DM Serif Display', serif; font-size: 28px; }
+  .compare-box .sub { font-family: 'Roboto Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .compare-arrow { font-size: 24px; color: #FF70DB; text-align: center; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 2px solid #909DA3;
+  }
+  .checklist li.done::before {
+    background: #FF70DB;
+    border-color: #FF70DB;
+  }
+  .checklist li.done::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 14px;
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    transform: rotate(-45deg);
+  }
+  .dep-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .dep-item:last-child { border-bottom: none; }
+  .dep-item .dep-title { font-weight: 500; margin-bottom: 2px; }
+  .dep-item .dep-detail { font-size: 13px; color: #909DA3; }
+  a { color: #2079A0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="logo">
+      <svg preserveAspectRatio="xMidYMid meet" overflow="visible" style="display: block; width: 48px; height: 48px;" viewBox="0 0 95.1219 94.794" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="Group">
+          <path d="M71.3443 0.000195313H74.6538C85.9545 0.000195313 95.1219 9.13708 95.1219 20.4002V74.394C95.1219 85.6571 85.9545 94.794 74.6538 94.794H71.3443V0.000195313Z" fill="#131315"/>
+          <path d="M59.4555 22.3882V1.32169C59.4555 0.597633 58.8674 0 58.1294 0H23.7776C10.6434 0 0 10.608 0 23.6984V71.0953C0 84.1858 10.6434 94.7938 23.7776 94.7938H58.1294C58.8558 94.7938 59.4555 94.2076 59.4555 93.4721V72.4055C59.4555 71.6815 58.8674 71.0838 58.1294 71.0838H25.1037C24.3772 71.0838 23.7776 70.4977 23.7776 69.7621V60.5448C23.7776 59.8208 24.3657 59.2231 25.1037 59.2231H58.1294C58.8558 59.2231 59.4555 58.637 59.4555 57.9014V36.8349C59.4555 36.1108 58.8674 35.5132 58.1294 35.5132H25.1037C24.3772 35.5132 23.7776 34.927 23.7776 34.1915V24.9742C23.7776 24.2501 24.3657 23.6525 25.1037 23.6525H58.1294C58.8558 23.6525 59.4555 23.0663 59.4555 22.3308V22.3882Z" fill="#131315"/>
+        </g>
+      </svg>
+    </div>
+    <h1>ICSW</h1>
+    <div class="subtitle">Weekly Report</div>
+    <div class="date">December 2 - 9, 2026</div>
+    <hr class="accent-line">
+  </div>
+
+  <!-- Google Ads -->
+  <div class="card">
+    <div class="label">Google Ads | Month-to-Date (Dec 1 - 9)</div>
+    <h2>Performance Marketing</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="value">18.8K</div>
+        <div class="stat-label">Impressions</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">396</div>
+        <div class="stat-label">Clicks</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">$674</div>
+        <div class="stat-label">Spend</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">3</div>
+        <div class="stat-label">Conversions</div>
+      </div>
+    </div>
+
+    <h3>By Campaign</h3>
+    <table class="campaign-table">
+      <thead>
+        <tr>
+          <th>Campaign</th>
+          <th>Clicks</th>
+          <th>CTR</th>
+          <th>Conv.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Masters</td>
+          <td>81</td>
+          <td>16.80%</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>PhD</td>
+          <td>89</td>
+          <td>4.24%</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Pathways</td>
+          <td>226</td>
+          <td>1.39%</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The Masters campaign is leading conversions early in December, consistent with the seasonal pattern we typically see as prospective students begin searching at this time of year. The Pathways campaign is still in its learning phase and generating strong click volume (226 clicks, up from ~70 last week), though conversions have not come through yet. More budget is flowing to Pathways as the January 19 term start approaches; ads will run through approximately January 14.</p>
+    <p>Jesse provided keyword feedback from his team today: "bridge class," "bridge program," "how to become a counselor," and "how to become a therapist" are common phrases prospective Pathways students use. These are being added to the campaign.</p>
+    <p>Top converting keywords this month: "mental health counseling training" (33.33% CTR), "mental health counseling schools" (27.03% CTR), and "clinical social work phd programs" (4.24% CTR), each with one conversion.</p>
+  </div>
+
+  <!-- Pathways Highlight -->
+  <div class="highlight-card">
+    <div class="label">Spotlight</div>
+    <h2>Pathways Page Views Surging</h2>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <div class="period">Nov 1 - 30 (full month)</div>
+        <div class="value" style="color: rgba(255,255,255,0.6);">188</div>
+        <div class="sub">sessions | 163 users</div>
+      </div>
+      <div class="compare-arrow">&rarr;</div>
+      <div class="compare-box">
+        <div class="period">Dec 1 - 9 (9 days)</div>
+        <div class="value" style="color: #FF70DB;">229</div>
+        <div class="sub">sessions | 221 users</div>
+      </div>
+    </div>
+    <p>The Pathways program page has already exceeded its entire November session count in just 9 days of December. Active users jumped from 163 to 221, and new users went from 153 to 212. The ad campaign and seasonal timing are both contributing to this growth. With the Pathways term starting the third week of January, this is the window to convert that traffic into applications.</p>
+  </div>
+
+  <!-- Email Campaigns -->
+  <div class="card">
+    <div class="label">Email Marketing</div>
+    <h2>Email Campaigns</h2>
+    <p>Two emails were drafted for the December 12 Community Psychoanalysis CE workshop. Jesse approved both on today's call. The second-touch email has been sent. The final-push email goes out Friday. Both target the 2026 faculty, alumni, student, staff, and board segments.</p>
+    <p>Of the 10 RSVPs received so far for the Dec 12 event, 8 cited email as how they heard about it. That 80% attribution rate confirms email is the primary driver for CE event registrations.</p>
+    <p>The Dean's Distinguished Speaker Series email (Kevin McMahon, Child and Adolescent, Jan 11 start) was sent before Thanksgiving. A follow-up email is scheduled for Sunday to give the Dec 12 event priority this week.</p>
+    <p>Elree also sent a Community Psychoanalysis promo email directly to the general list over Thanksgiving. No additional sends planned beyond today and Friday to avoid over-saturation.</p>
+  </div>
+
+  <!-- Website -->
+  <div class="card">
+    <div class="label">Website</div>
+    <h2>Website Updates</h2>
+    <ul class="checklist">
+      <li class="done"><strong>Dissertation archive page:</strong> Reorganized by year with alphabetical sorting within each year, per student feedback request.</li>
+      <li class="done"><strong>Forms and Documents page:</strong> Restructured into categorized buckets with alphabetical ordering, as requested by Andrea.</li>
+      <li class="done"><strong>Annual Appeal page:</strong> Converted from raw HTML code into Bricks format so it can be easily edited, duplicated, and relaunched next year.</li>
+      <li><strong>Annual Appeal header redesign:</strong> Design is complete and ready for review. Jesse liked the direction; it now needs Dr. Ramirez's approval before going live. <a href="https://www.figma.com/proto/xRzVBeTXLk3D34buWJtbrR/ICSW-Web-Redesign-2026?node-id=4213-4378&viewport=499%2C40%2C0.27&t=GO1oTyRV2EMQ2n16-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4213%3A4378&page-id=4213%3A4296">View the design in Figma</a>.</li>
+      <li class="done"><strong>Scholarship page:</strong> Randy resolved the issues. Fida confirmed; closing this thread.</li>
+      <li class="done"><strong>Social media copy fix:</strong> Corrected the date error (Thursday vs. Saturday) on the Dec 12 event posts. Facebook and LinkedIn updated; Lexi handling Instagram before it went live.</li>
+      <li><strong>Broken inquiry form on curriculum pages:</strong> The "Request Information" button on both the Masters and PhD curriculum pages opens a Blackbaud form (20176) that is currently unavailable. Visitors who read a full curriculum page and click to request info hit a dead end. ICSW needs to either reactivate form 20176 in Blackbaud or confirm we should swap both buttons to the working form (21790) already used in the main navigation.</li>
+    </ul>
+  </div>
+
+  <!-- Client Dependencies -->
+  <div class="card">
+    <div class="label">Waiting On</div>
+    <h2>Client Dependencies</h2>
+    <div class="dep-item">
+      <div class="dep-title">Annual Appeal header approval</div>
+      <div class="dep-detail">Jesse to share the Figma design with Dr. Ramirez for approval. Once approved, we swap it into the live page (already converted to Bricks, so it's a quick update).</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Curriculum page inquiry form URL from Randy</div>
+      <div class="dep-detail">The "Request Information" form on the Masters and PhD curriculum pages is dead (Blackbaud form 20176). Jesse is nudging Randy for the updated URL. We will swap it to the working form (21790). Two duplicate request forms are also live (21790 in nav, 26627 on homepage), splitting inquiries into two lists.</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Annual Appeal social post data tweaks</div>
+      <div class="dep-detail">Jesse sent Lexi a note about minor data corrections needed. Dr. Ramirez also needs to review direction before this goes out.</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Student engagement calendar screenshot</div>
+      <div class="dep-detail">Jesse to send a screenshot of the calendar (Teams link didn't work for Kaelene). Branded version needed by week of December 28. First student event is January 20.</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Dean's Distinguished Series website structure</div>
+      <div class="dep-detail">Ongoing discussion: how to distinguish Dean's Series (Kevin's, Merari's, Nathan Duble's) from standalone CE seminars and certificate programs on the website. Kaelene sending discussion notes for January planning.</div>
+    </div>
+  </div>
+
+  <!-- Next Steps -->
+  <div class="card">
+    <div class="label">Looking Ahead</div>
+    <h2>Next Steps</h2>
+    <ul class="checklist">
+      <li class="done">Email reminder for Dec 12 Community Psychoanalysis event sent</li>
+      <li class="done">Friday follow-up email scheduled for Dec 12 event</li>
+      <li class="done">Sunday email scheduled for Child and Adolescent Dean's Distinguished Speaker Series (Jan 11)</li>
+      <li>Swap curriculum page inquiry form URL once Randy provides it</li>
+      <li>Add Pathways keywords from Jesse ("bridge class," "bridge program," "how to become a counselor/therapist")</li>
+      <li>Implement financial aid page updates (Big Beautiful Bill Act language received from director of finance)</li>
+      <li>Send Outlook email template how-to guide to Randy for implementation</li>
+      <li>Brand the student engagement calendar (target: week of Dec 28)</li>
+      <li>Evaluate Meta campaign for Dean's Distinguished Speaker Series and future CE events</li>
+      <li>Send Jesse discussion notes on Dean's Series vs. CE vs. certificate website structure for January planning</li>
+      <li>Compile year-end playbook for January kickoff</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
