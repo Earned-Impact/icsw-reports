@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICSW Weekly Report | Dec 9 - 16, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F0F0F0;
+    font-family: 'Poppins', sans-serif;
+    color: #131315;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 48px 24px;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1, h2, h3 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border-left: 3px solid #FF70DB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .header-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 32px;
+    border-left: none;
+    text-align: left;
+    page-break-inside: avoid;
+  }
+  .header-card .logo { margin-bottom: 16px; }
+  .header-card h1 { font-size: 32px; color: #131315; margin-bottom: 4px; }
+  .header-card .subtitle { font-family: 'Poppins', sans-serif; color: #909DA3; font-size: 16px; margin-bottom: 4px; }
+  .header-card .date { font-family: 'Roboto Mono', monospace; color: #909DA3; font-size: 13px; }
+  .header-card .accent-line { border: none; border-top: 3px solid #FF70DB; margin-top: 24px; }
+  .card h2 { font-size: 22px; margin-bottom: 16px; color: #131315; }
+  .card h3 { font-size: 18px; margin-bottom: 12px; color: #131315; }
+  .card p { margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .label { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #909DA3; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: #F0F0F0;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-box .value { font-family: 'DM Serif Display', serif; font-size: 24px; color: #131315; }
+  .stat-box .stat-label { font-family: 'Roboto Mono', monospace; font-size: 10px; color: #909DA3; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .campaign-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .campaign-table th {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: #909DA3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .campaign-table th:not(:first-child) { text-align: right; }
+  .campaign-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .campaign-table td:not(:first-child) { text-align: right; font-family: 'Roboto Mono', monospace; font-size: 13px; }
+  .campaign-table tr:last-child td { border-bottom: none; }
+  .highlight-card {
+    background: #131315;
+    color: #FFFFFF;
+    border-radius: 12px;
+    border-left: 3px solid #FF70DB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .highlight-card h2 { color: #FFFFFF; }
+  .highlight-card .label { color: #FF70DB; }
+  .highlight-card .stat-box { background: rgba(255,255,255,0.1); }
+  .highlight-card .stat-box .value { color: #FF70DB; }
+  .highlight-card .stat-box .stat-label { color: rgba(255,255,255,0.6); }
+  .highlight-card p { color: rgba(255,255,255,0.85); }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .compare-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .compare-box .period { font-family: 'Roboto Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .compare-box .value { font-family: 'DM Serif Display', serif; font-size: 28px; }
+  .compare-box .sub { font-family: 'Roboto Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .compare-arrow { font-size: 24px; color: #FF70DB; text-align: center; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 2px solid #909DA3;
+  }
+  .checklist li.done::before {
+    background: #FF70DB;
+    border-color: #FF70DB;
+  }
+  .checklist li.done::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 14px;
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    transform: rotate(-45deg);
+  }
+  .dep-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .dep-item:last-child { border-bottom: none; }
+  .dep-item .dep-title { font-weight: 500; margin-bottom: 2px; }
+  .dep-item .dep-detail { font-size: 13px; color: #909DA3; }
+  .traffic-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .traffic-table th {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: #909DA3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .traffic-table th:not(:first-child) { text-align: right; }
+  .traffic-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .traffic-table td:not(:first-child) { text-align: right; font-family: 'Roboto Mono', monospace; font-size: 13px; }
+  .traffic-table tr:last-child td { border-bottom: none; }
+  a { color: #2079A0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="logo">
+      <svg preserveAspectRatio="xMidYMid meet" overflow="visible" style="display: block; width: 48px; height: 48px;" viewBox="0 0 95.1219 94.794" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="Group">
+          <path d="M71.3443 0.000195313H74.6538C85.9545 0.000195313 95.1219 9.13708 95.1219 20.4002V74.394C95.1219 85.6571 85.9545 94.794 74.6538 94.794H71.3443V0.000195313Z" fill="#131315"/>
+          <path d="M59.4555 22.3882V1.32169C59.4555 0.597633 58.8674 0 58.1294 0H23.7776C10.6434 0 0 10.608 0 23.6984V71.0953C0 84.1858 10.6434 94.7938 23.7776 94.7938H58.1294C58.8558 94.7938 59.4555 94.2076 59.4555 93.4721V72.4055C59.4555 71.6815 58.8674 71.0838 58.1294 71.0838H25.1037C24.3772 71.0838 23.7776 70.4977 23.7776 69.7621V60.5448C23.7776 59.8208 24.3657 59.2231 25.1037 59.2231H58.1294C58.8558 59.2231 59.4555 58.637 59.4555 57.9014V36.8349C59.4555 36.1108 58.8674 35.5132 58.1294 35.5132H25.1037C24.3772 35.5132 23.7776 34.927 23.7776 34.1915V24.9742C23.7776 24.2501 24.3657 23.6525 25.1037 23.6525H58.1294C58.8558 23.6525 59.4555 23.0663 59.4555 22.3308V22.3882Z" fill="#131315"/>
+        </g>
+      </svg>
+    </div>
+    <h1>ICSW</h1>
+    <div class="subtitle">Weekly Report</div>
+    <div class="date">December 9 - 16, 2026</div>
+    <hr class="accent-line">
+  </div>
+
+  <!-- Google Ads -->
+  <div class="card">
+    <div class="label">Google Ads | Month-to-Date (Dec 1 - 16)</div>
+    <h2>Performance Marketing</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="value">31.9K</div>
+        <div class="stat-label">Impressions</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">698</div>
+        <div class="stat-label">Clicks</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">$1,265</div>
+        <div class="stat-label">Spend</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">8</div>
+        <div class="stat-label">Conversions</div>
+      </div>
+    </div>
+
+    <h3>By Campaign</h3>
+    <table class="campaign-table">
+      <thead>
+        <tr>
+          <th>Campaign</th>
+          <th>Clicks</th>
+          <th>CTR</th>
+          <th>Conv.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Masters</td>
+          <td>124</td>
+          <td>14.44%</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>PhD</td>
+          <td>162</td>
+          <td>4.61%</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>Pathways</td>
+          <td>412</td>
+          <td>1.50%</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Conversions have picked up since last week's report: 8 MTD (up from 3 at the Dec 9 mark). Masters is leading with 5 conversions at a strong 14.44% CTR. PhD added 2 more conversions this week, now at 3 for the month.</p>
+    <p>Pathways continues to drive the most click volume (412 clicks, nearly double from 226 last week) but has not converted yet. The campaign is still in its learning phase, and the Jan 19 term start gives us runway to optimize before the enrollment window closes.</p>
+    <p>Top converting keywords: "mental health counseling training program" leads with 3 conversions and a 31.03% CTR. "Mental health counseling schools" (24.19% CTR), "mental health counseling education" (12.92% CTR), "phd social work programs" (4.82% CTR), and the branded "ICSW PhD" term (72.73% CTR) each contributed one conversion.</p>
+  </div>
+
+  <!-- Conversions Highlight -->
+  <div class="highlight-card">
+    <div class="label">Spotlight</div>
+    <h2>December Conversions Accelerating</h2>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <div class="period">Dec 1 - 9 (9 days)</div>
+        <div class="value" style="color: rgba(255,255,255,0.6);">3</div>
+        <div class="sub">conversions | $674 spend</div>
+      </div>
+      <div class="compare-arrow">&rarr;</div>
+      <div class="compare-box">
+        <div class="period">Dec 1 - 16 (16 days)</div>
+        <div class="value" style="color: #FF70DB;">8</div>
+        <div class="sub">conversions | $1,265 spend</div>
+      </div>
+    </div>
+    <p>Five new conversions came in during the second week of December, nearly tripling the first week's total. Masters and PhD are both converting consistently. Cost per conversion is trending down as the month progresses.</p>
+  </div>
+
+  <!-- Website Traffic -->
+  <div class="card">
+    <div class="label">Google Analytics | Month-to-Date (Dec 1 - 16)</div>
+    <h2>Website Traffic</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="value">5,162</div>
+        <div class="stat-label">Sessions</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">4,019</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">3,834</div>
+        <div class="stat-label">New Users</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">12</div>
+        <div class="stat-label">Key Events</div>
+      </div>
+    </div>
+
+    <h3>Top Landing Pages</h3>
+    <table class="traffic-table">
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Sessions</th>
+          <th>Users</th>
+          <th>Avg. Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Homepage</td>
+          <td>1,104</td>
+          <td>725</td>
+          <td>40s</td>
+        </tr>
+        <tr>
+          <td>Pathways Program</td>
+          <td>415</td>
+          <td>398</td>
+          <td>14s</td>
+        </tr>
+        <tr>
+          <td>Events</td>
+          <td>186</td>
+          <td>186</td>
+          <td>1s</td>
+        </tr>
+        <tr>
+          <td>Course Schedules</td>
+          <td>86</td>
+          <td>74</td>
+          <td>14s</td>
+        </tr>
+        <tr>
+          <td>Annual Appeal</td>
+          <td>84</td>
+          <td>53</td>
+          <td>8s</td>
+        </tr>
+        <tr>
+          <td>Masters Degree</td>
+          <td>68</td>
+          <td>52</td>
+          <td>35s</td>
+        </tr>
+        <tr>
+          <td>Couple Therapy CE</td>
+          <td>50</td>
+          <td>39</td>
+          <td>29s</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Pathways continues to be the top program page, with 415 sessions in 16 days (up from 229 at the Dec 9 mark, and already more than double November's full-month total of 188). The Couple Therapy CE page and Annual Appeal are also drawing steady traffic.</p>
+  </div>
+
+  <!-- Email Campaigns -->
+  <div class="card">
+    <div class="label">Email Marketing | Mailchimp</div>
+    <h2>Email Campaigns</h2>
+    <table class="campaign-table">
+      <thead>
+        <tr>
+          <th>Campaign</th>
+          <th>Delivered</th>
+          <th>Opens</th>
+          <th>Clicks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Registration Open: Community Psychoanalysis</td>
+          <td>Dec 9</td>
+          <td>25.8%</td>
+          <td>0.69%</td>
+        </tr>
+        <tr>
+          <td>Last Call: Saturday's Community Psychoanalysis</td>
+          <td>Dec 11</td>
+          <td>21.4%</td>
+          <td>0.46%</td>
+        </tr>
+        <tr>
+          <td>Earn 9 CEs: Psychodynamic Consultation Group</td>
+          <td>Dec 13</td>
+          <td>24%</td>
+          <td>1.4%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>All three sends went to the ICSW General segment (434 recipients). The Psychodynamic Consultation Group CE email had the strongest click rate at 1.4%, which tracks with the pattern of CE and faculty spotlight content outperforming standard promotional sends.</p>
+    <p>The Community Psychoanalysis pair (registration open + last call) followed the two-touch approach, with the initial send earning a higher open rate (25.8% vs. 21.4%).</p>
+  </div>
+
+  <!-- Website Updates -->
+  <div class="card">
+    <div class="label">Website</div>
+    <h2>Website Updates</h2>
+    <ul class="checklist">
+      <li><strong>Annual Appeal header redesign:</strong> Design is complete. Waiting on Dr. Ramirez's approval before swapping it into the live page.</li>
+      <li><strong>Broken inquiry form on curriculum pages:</strong> Still waiting on Randy for the updated URL. We will swap to the working form (21790) as soon as we have it.</li>
+      <li><strong>Financial aid page (OB3 resources):</strong> Celia sent three documents she refers to as the "OB3 resource section and overview document." We need to confirm scope: the two documents to post appear to be "OB3: What Graduates Need to Know" and "OB3: What Professional Students Need to Know." Clarifying whether the One Big Beautiful Bill Act document itself should also be posted, or only the two resource guides.</li>
+      <li><strong>Annual report page update:</strong> Still pending from ICSW.</li>
+    </ul>
+  </div>
+
+  <!-- Client Dependencies -->
+  <div class="card">
+    <div class="label">Waiting On</div>
+    <h2>Client Dependencies</h2>
+    <div class="dep-item">
+      <div class="dep-title">Annual Appeal header approval</div>
+      <div class="dep-detail">Jesse to share the Figma design with Dr. Ramirez for approval. Once approved, we swap it into the live page.</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Curriculum page inquiry form URL from Randy</div>
+      <div class="dep-detail">We need the updated URL to replace the broken Blackbaud form (20176) with the working one (21790).</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Annual report page update</div>
+      <div class="dep-detail">Waiting on updated content from ICSW to refresh the annual report page.</div>
+    </div>
+    <div class="dep-item">
+      <div class="dep-title">Financial aid / OB3 document clarification</div>
+      <div class="dep-detail">Celia sent three documents. We need confirmation on which to post: the two OB3 resource guides ("What Graduates Need to Know" and "What Professional Students Need to Know"), and whether the One Big Beautiful Bill Act document should also go up.</div>
+    </div>
+  </div>
+
+  <!-- Next Steps -->
+  <div class="card">
+    <div class="label">Looking Ahead</div>
+    <h2>Next Steps</h2>
+    <ul class="checklist">
+      <li>Confirm OB3 document scope with Celia and post the approved financial aid resources</li>
+      <li>Swap curriculum page inquiry form URL once Randy provides it</li>
+      <li>Implement Annual Appeal header once Dr. Ramirez approves</li>
+      <li>Update annual report page once ICSW sends updated content</li>
+      <li>Continue optimizing Pathways campaign ahead of Jan 19 term start</li>
+      <li>Brand the student engagement calendar (target: week of Dec 28)</li>
+      <li>Compile year-end playbook for January kickoff</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
